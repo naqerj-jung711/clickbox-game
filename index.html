@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Click Game</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+
+    #game {
+      width: 400px;
+      height: 400px;
+      border: 2px solid black;
+      margin: 20px auto;
+      position: relative;
+    }
+
+    #box {
+      width: 50px;
+      height: 50px;
+      background: red;
+      position: absolute;
+      cursor: pointer;
+      left: 0;
+      top: 0;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Click the Box 🎯</h1>
+<p>Score: <span id="score">0</span></p>
+
+<div id="game">
+  <div id="box"></div>
+</div>
+
+<script>
+  const box = document.getElementById("box");
+  const game = document.getElementById("game");
+  const scoreText = document.getElementById("score");
+
+  let score = 0;
+  let x = 0;
+  let y = 0;
+  const speed = 10;
+
+  function updatePosition() {
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+  }
+
+  document.addEventListener("keydown", (e) => {
+    const maxX = game.clientWidth - box.clientWidth;
+    const maxY = game.clientHeight - box.clientHeight;
+
+    switch (e.key) {
+      case "ArrowUp":
+        y -= speed;
+        break;
+      case "ArrowDown":
+        y += speed;
+        break;
+      case "ArrowLeft":
+        x -= speed;
+        break;
+      case "ArrowRight":
+        x += speed;
+        break;
+    }
+
+    // keep box inside game area
+    x = Math.max(0, Math.min(x, maxX));
+    y = Math.max(0, Math.min(y, maxY));
+
+    updatePosition();
+  });
+
+  box.addEventListener("click", () => {
+    score++;
+    scoreText.textContent = score;
+  });
+
+  updatePosition();
+</script>
